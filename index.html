@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURUM | Fine Jewelry</title>
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap)" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #C9A962;
+            --gold-light: #D4BC7E;
+            --gold-dark: #A8893F;
+            --black: #0A0A0A;
+            --charcoal: #1A1A1A;
+            --dark-gray: #2D2D2D;
+            --medium-gray: #6B6B6B;
+            --light-gray: #A0A0A0;
+            --off-white: #F8F6F3;
+            --white: #FFFFFF;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Montserrat', 'Helvetica Neue', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--off-white);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(201, 169, 98, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: var(--gold);
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--light-gray);
+            text-decoration: none;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.4s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-icon {
+            color: var(--light-gray);
+            cursor: pointer;
+            transition: color 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .nav-icon:hover {
+            color: var(--gold);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            height: 100vh;
+            min-height: 800px;
+            background: linear-gradient(135deg, var(--black) 0%, var(--charcoal) 50%, var(--dark-gray) 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('[images.unsplash.com](https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1920&q=80)') center/cover no-repeat;
+            opacity: 0.4;
+            filter: grayscale(30%);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.6) 50%, rgba(10,10,10,0.3) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 60px;
+            width: 100%;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 12px 30px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--white);
+            max-width: 700px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-text {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--light-gray);
+            max-width: 500px;
+            margin-bottom: 50px;
+            line-height: 1.9;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 20px 45px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(201, 169, 98, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== FEATURES BAR ==================== */
+        .features-bar {
+            background: var(--charcoal);
+            padding: 50px 60px;
+        }
+
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--gold);
+            border: 1px solid rgba(201, 169, 98, 0.3);
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+
+        .feature-text p {
+            font-size: 0.8rem;
+            color: var(--medium-gray);
+        }
+
+        /* ==================== COLLECTIONS SECTION ==================== */
+        .collections {
+            padding: 140px 60px;
+            background: var(--off-white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 80px;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 300;
+            color: var(--charcoal);
+            margin-bottom: 25px;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--medium-gray);
+            line-height: 1.8;
+        }
+
+        .collections-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .collection-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--white);
+            cursor: pointer;
+        }
+
+        .collection-image {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .collection-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease, filter 0.5s ease;
+        }
+
+        .collection-card:hover .collection-image img {
+            transform: scale(1.08);
+            filter: brightness(0.9);
+        }
+
+        .collection-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.8) 0%, transparent 50%);
+            opacity: 0.7;
+            transition: opacity 0.4s ease;
+        }
+
+        .collection-card:hover .collection-overlay {
+            opacity: 1;
+        }
+
+        .collection-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .collection-card:hover .collection-content {
+            transform: translateY(0);
+        }
+
+        .collection-name {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .collection-count {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .collection-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+        }
+
+        .collection-card:hover .collection-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .collection-link:hover {
+            color: var(--gold);
+        }
+
+        /* ==================== ABOUT SECTION ==================== */
+        .about {
+            padding: 140px 60px;
+            background: var(--white);
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            position: relative;
+        }
+
+        .about-img {
+            overflow: hidden;
+        }
+
+        .about-img:first-child {
+            grid-column: 1 / -1;
+            height: 400px;
+        }
+
+        .about-img:nth-child(2),
+        .about-img:nth-child(3) {
+            height: 250px;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-content {
+            padding: 40px 0;
+        }
+
+        .about-content .section-label {
+            text-align: left;
+        }
+
+        .about-content .section-title {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .about-text {
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--medium-gray);
+            line-height: 2;
+            margin-bottom: 40px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-item h3 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--gold-dark);
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--medium-gray);
+        }
+
+        /* ==================== PRODUCTS SECTION ==================== */
+        .products {
+            padding: 140px 60px;
+            background: var(--off-white);
+        }
+
+        .products-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f3f0 0%, #ebe8e4 100%);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 8px 15px;
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.4s ease;
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .product-action-btn {
+            width: 45px;
+            height: 45px;
+            background: var(--white);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--charcoal);
+            transition: all 0.3s ease;
+        }
+
+        .product-action-btn:hover {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .product-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .product-category {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--medium-gray);
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: var(--charcoal);
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--gold-dark);
+        }
+
+        .product-price .original {
+            text-decoration: line-through;
+            color: var(--light-gray);
+            margin-right: 10px;
+            font-weight: 400;
+        }
+
+        /* ==================== TESTIMONIALS ==================== */
+        .testimonials {
+            padding: 140px 60px;
+            background: var(--charcoal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '"';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: var(--font-serif);
+            font-size: 40rem;
+            color: rgba(201, 169, 98, 0.03);
+            pointer-events: none;
+        }
+
+        .testimonials .section-label {
+            color: var(--gold);
+        }
+
+        .testimonials .section-title {
+            color: var(--white);
+        }
+
+        .testimonials .section-subtitle {
+            color: var(--light-gray);
+        }
+
+        .testimonials-slider {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .testimonial-item {
+            padding: 40px;
+        }
+
+        .testimonial-text {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--white);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .author-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--gold);
+        }
+
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            font-size: 0.8rem;
+            color: var(--gold);
+        }
+
+        .testimonial-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 50px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            transform: scale(1.2);
+        }
+
+        /* ==================== CTA SECTION ==================== */
+        .cta {
+            padding: 140px 60px;
+            background: linear-gradient(135deg, var(--black) 0%, var(--charcoal) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('[images.unsplash.com](https://images.unsplash.com/photo-1600721391776-b5cd0e0048f9?w=1920&q=80)') center/cover no-repeat;
+            opacity: 0.15;
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta .section-label {
+            color: var(--gold);
+        }
+
+        .cta .section-title {
+            color: var(--white);
+            margin-bottom: 30px;
+        }
+
+        .cta .section-subtitle {
+            color: var(--light-gray);
+            margin-bottom: 50px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 20px 30px;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form input::placeholder {
+            color: var(--medium-gray);
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .newsletter-form button {
+            padding: 20px 40px;
+            background: var(--gold);
+            border: none;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--black);
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--gold-light);
+        }
+
+        /* ==================== FAQ SECTION ==================== */
+        .faq {
+            padding: 140px 60px;
+            background: var(--white);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            transition: color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--gold-dark);
+        }
+
+        .faq-icon {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding-bottom: 30px;
+        }
+
+        .faq-answer p {
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--medium-gray);
+            line-height: 1.9;
+        }
+
+        /* ==================== CONTACT SECTION ==================== */
+        .contact {
+            padding: 140px 60px;
+            background: var(--off-white);
+        }
+
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 100px;
+        }
+
+        .contact-info h3 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--charcoal);
+            margin-bottom: 30px;
+        }
+
+        .contact-info p {
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--medium-gray);
+            line-height: 1.9;
+            margin-bottom: 40px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+            color: var(--gold-dark);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            margin-bottom: 8px;
+        }
+
+        .contact-item p,
+        .contact-item a {
+            font-size: 1rem;
+            color: var(--medium-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--gold-dark);
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 60px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            margin-bottom: 12px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 18px 20px;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            background: var(--off-white);
+            color: var(--charcoal);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+            background: var(--white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-form .btn {
+            width: 100%;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        /* ==================== INSTAGRAM FEED ==================== */
+        .instagram {
+            padding: 100px 0 0;
+            background: var(--white);
+        }
+
+        .instagram .section-header {
+            margin-bottom: 60px;
+        }
+
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+        }
+
+        .instagram-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .instagram-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .instagram-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .instagram-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .instagram-item:hover .instagram-overlay {
+            opacity: 1;
+        }
+
+        .instagram-overlay span {
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: var(--black);
+            padding: 100px 60px 40px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 60px;
+            padding-bottom: 80px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-brand .logo {
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: var(--medium-gray);
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(201, 169, 98, 0.1);
+        }
+
+        .footer-column h4 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 30px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-newsletter p {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .footer-newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: var(--white);
+            outline: none;
+        }
+
+        .footer-newsletter-form input::placeholder {
+            color: var(--medium-gray);
+        }
+
+        .footer-newsletter-form button {
+            padding: 15px 25px;
+            background: var(--gold);
+            border: none;
+            color: var(--black);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .footer-newsletter-form button:hover {
+            background: var(--gold-light);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 40px;
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: var(--medium-gray);
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-legal a {
+            font-size: 0.8rem;
+            color: var(--medium-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal a:hover {
+            color: var(--gold);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1200px) {
+            .nav-container {
+                padding: 0 40px;
+            }
+            
+            .hero-content,
+            .collections,
+            .about,
+            .products,
+            .testimonials,
+            .cta,
+            .faq,
+            .contact,
+            footer {
+                padding-left: 40px;
+                padding-right: 40px;
+            }
+
+            .features-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-top {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 40px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .collections-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .about-images {
+                order: 2;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .instagram-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-top {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                height: 70px;
+                padding: 0 25px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                min-height: 600px;
+            }
+
+            .hero-content {
+                padding: 0 25px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .features-container {
+                grid-template-columns: 1fr;
+            }
+
+            .collections-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .collection-image {
+                height: 400px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-text {
+                font-size: 1.4rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 40px 25px;
+            }
+
+            .instagram-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">AU<span>R</span>UM</a>
+            <ul class="nav-links">
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Shop</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <span class="nav-icon">🔍</span>
+                <span class="nav-icon">♡</span>
+                <span class="nav-icon">👤</span>
+                <span class="nav-icon">🛒</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">New Collection 2024</span>
+            <h1>Timeless <em>Elegance</em> Crafted in Gold</h1>
+            <p class="hero-text">Discover our exquisite collection of handcrafted jewelry, where each piece tells a story of artisanal excellence and enduring beauty.</p>
+            <div class="hero-buttons">
+                <a href="#collections" class="btn btn-primary">Explore Collection →</a>
+                <a href="#about" class="btn btn-secondary">Our Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Bar -->
+    <div class="features-bar">
+        <div class="features-container">
+            <div class="feature-item">
+                <div class="feature-icon">💎</div>
+                <div class="feature-text">
+                    <h4>Certified Diamonds</h4>
+                    <p>GIA certified stones</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🚚</div>
+                <div class="feature-text">
+                    <h4>Secure Shipping</h4>
+                    <p>Insured worldwide delivery</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">↩️</div>
+                <div class="feature-text">
+                    <h4>30-Day Returns</h4>
+                    <p>Hassle-free returns</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🛡️</div>
+                <div class="feature-text">
+                    <h4>Lifetime Warranty</h4>
+                    <p>Craftsmanship guaranteed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Collections Section -->
+    <section class="collections" id="collections">
+        <div class="section-header">
+            <p class="section-label">Curated Selections</p>
+            <h2 class="section-title">Our Collections</h2>
+            <p class="section-subtitle">Each collection is a celebration of craftsmanship, designed to complement your unique style and mark life's precious moments.</p>
+        </div>
+        <div class="collections-grid">
+            <div class="collection-card">
+                <div class="collection-image">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&q=80)" alt="Rings Collection">
+                    <div class="collection-overlay"></div>
+                </div>
+                <div class="collection-content">
+                    <h3 class="collection-name">Eternal Rings</h3>
+                    <p class="collection-count">48 Pieces</p>
+                    <a href="#" class="collection-link">Discover →</a>
+                </div>
+            </div>
+            <div class="collection-card">
+                <div class="collection-image">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=800&q=80)" alt="Necklaces Collection">
+                    <div class="collection-overlay"></div>
+                </div>
+                <div class="collection-content">
+                    <h3 class="collection-name">Heritage Necklaces</h3>
+                    <p class="collection-count">36 Pieces</p>
+                    <a href="#" class="collection-link">Discover →</a>
+                </div>
+            </div>
+            <div class="collection-card">
+                <div class="collection-image">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&q=80)" alt="Earrings Collection">
+                    <div class="collection-overlay"></div>
+                </div>
+                <div class="collection-content">
+                    <h3 class="collection-name">Radiance Earrings</h3>
+                    <p class="collection-count">52 Pieces</p>
+                    <a href="#" class="collection-link">Discover →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-images">
+                <div class="about-img">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=800&q=80)" alt="Jewelry Craftsmanship">
+                </div>
+                <div class="about-img">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&q=80)" alt="Diamond Selection">
+                </div>
+                <div class="about-img">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=600&q=80)" alt="Gold Workshop">
+                </div>
+            </div>
+            <div class="about-content">
+                <p class="section-label">Our Heritage</p>
+                <h2 class="section-title">Three Generations of Excellence</h2>
+                <p class="about-text">Since 1952, Aurum has been at the forefront of fine jewelry craftsmanship. What began as a small atelier in the heart of Paris has evolved into a globally recognized maison, yet our commitment to exceptional quality remains unchanged.</p>
+                <p class="about-text">Every piece that bears our name is meticulously handcrafted by master artisans, using only the finest ethically sourced materials. We believe that true luxury lies in the details—the precision of a setting, the brilliance of a stone, the weight of precious metal in your hand.</p>
+                <a href="#" class="btn btn-primary">Learn More</a>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <h3>70+</h3>
+                        <p>Years of Legacy</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>50K</h3>
+                        <p>Happy Clients</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>12</h3>
+                        <p>Global Boutiques</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="section-header">
+            <p class="section-label">Featured</p>
+            <h2 class="section-title">Bestselling Pieces</h2>
+            <p class="section-subtitle">Our most coveted creations, chosen by discerning collectors worldwide.</p>
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80)" alt="Diamond Ring">
+                    <span class="product-badge">Bestseller</span>
+                    <div class="product-actions">
+                        <button class="product-action-btn">♡</button>
+                        <button class="product-action-btn">👁</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Engagement</p>
+                    <h3 class="product-name">Eternal Solitaire Ring</h3>
+                    <p class="product-price">$4,850</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=600&q=80)" alt="Gold Necklace">
+                    <div class="product-actions">
+                        <button class="product-action-btn">♡</button>
+                        <button class="product-action-btn">👁</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Necklaces</p>
+                    <h3 class="product-name">Serpenti Gold Chain</h3>
+                    <p class="product-price">$2,200</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?w=600&q=80)" alt="Pearl Earrings">
+                    <span class="product-badge">New</span>
+                    <div class="product-actions">
+                        <button class="product-action-btn">♡</button>
+                        <button class="product-action-btn">👁</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Earrings</p>
+                    <h3 class="product-name">Pearl Drop Elegance</h3>
+                    <p class="product-price">$1,450</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="[images.unsplash.com](https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80)" alt="Diamond Bracelet">
+                    <span class="product-badge">-20%</span>
+                    <div class="product-actions">
+                        <button class="product-action-btn">♡</button>
+                        <button class="product-action-btn">👁</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Bracelets</p>
+                    <h3 class="product-name">Diamond Tennis Bracelet</h3>
+                    <p class="product-price"><span class="original">$3,600</span>$2,880</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-header">
+            <p class="section-label">Testimonials</p>
+            <h2 class="section-title">What Our Clients Say</h2>
+        </div>
+        <div class="testimonials-slider">
+            <div class="testimonial-item">
+                <p class="testimonial-text">"The craftsmanship of my engagement ring exceeded all expectations. Every time I look at it, I'm reminded of Aurum's dedication to perfection. It's not just jewelry—it's a masterpiece."</p>
+                <div class="testimonial-author">
+                    <div class="author-image">
+                        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80)" alt="Client">
+                    </div>
+                    <div class="author-info">
+                        <h4>Sophia Laurent</h4>
+                        <p>New York, USA</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-container">
+            <p class="section-label">Stay Connected</p>
+            <h2 class="section-title">Join the Aurum Circle</h2>
+            <p class="section-subtitle">Be the first to discover new collections, receive exclusive invitations to private viewings, and enjoy members-only benefits.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="section-header">
+            <p class="section-label">Support</p>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item active">
+                <button class="faq-question">
+                    <span>How do I determine my ring size?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>We offer complimentary ring sizers that can be shipped to your address. Alternatively, visit any of our boutiques for a professional fitting. Our online ring size guide also provides detailed instructions for measuring at home using a piece of string or an existing ring.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Are your diamonds ethically sourced?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Absolutely. All our diamonds are certified conflict-free and sourced through the Kimberley Process. We maintain full traceability of our stones and work exclusively with suppliers who meet the highest ethical standards. We also offer lab-grown diamond options for environmentally conscious clients.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>What is your return policy?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>We offer a 30-day return policy for all unworn pieces in their original condition. Custom and personalized items are final sale. Returns are processed within 5-7 business days upon receipt. Complimentary return shipping is provided for all domestic orders.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Do you offer custom designs?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes, our bespoke service allows you to create one-of-a-kind pieces. Schedule a consultation with our design team to discuss your vision. The process typically takes 6-8 weeks, from initial concept to final creation. A 50% deposit is required to begin custom work.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>How should I care for my jewelry?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    
